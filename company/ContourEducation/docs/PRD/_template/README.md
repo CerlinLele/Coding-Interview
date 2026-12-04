@@ -1,7 +1,7 @@
 # [NN] [Feature or module name]
 
 **Status** — Planned  
-**Requirement** — [Assessment brief](../../../requirements.md), [section name]  
+**Requirement** — [Assessment brief](../requirements.md), [section name]  
 **Depends on** — [PRD IDs and relative links, or None]
 
 [Back to PRD index](../README.md)
