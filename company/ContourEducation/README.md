@@ -6,16 +6,29 @@ Contour LMS is a mini LMS for student consultation bookings. The bootstrap provi
 
 Install Node.js 22.13 or newer, npm, and Docker Desktop or another running Docker engine with Linux containers. Run these commands in the directory that contains this README.
 
-```powershell
+```sh
 npm ci
 npx supabase start
 npx supabase status
+```
+
+Copy the environment template:
+
+Windows (PowerShell):
+
+```powershell
 Copy-Item .env.example .env.local
+```
+
+macOS / Linux:
+
+```sh
+cp .env.example .env.local
 ```
 
 In `.env.local`, use the API URL and publishable key reported by `npx supabase status`. The example already contains the default local URL `http://127.0.0.1:54321`. Use the publishable key for the `NEXT_PUBLIC_` variable. Keep secret and service-role keys server-side. Then start Next.js.
 
-```powershell
+```sh
 npm run dev
 ```
 
@@ -29,7 +42,7 @@ Open `http://localhost:3000`. Supabase Studio is available at `http://127.0.0.1:
 
 ## Checks
 
-```powershell
+```sh
 npm run lint
 npm run typecheck
 npm run build
