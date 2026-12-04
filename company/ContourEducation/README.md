@@ -1,0 +1,36 @@
+# Contour LMS
+
+Contour LMS is a mini LMS for student consultation bookings. The bootstrap provides a Next.js 16 App Router application, TypeScript, Tailwind CSS, and Supabase client setup. The assessment brief and bootstrap log describe the feature scope and the initial setup work. [Assessment brief](docs/PRD/requirements.md) · [Bootstrap log](docs/bootstrap-log.md)
+
+## Local setup
+
+Install Node.js 22.13 or newer, npm, and Docker Desktop or another running Docker engine with Linux containers. Run these commands in the directory that contains this README.
+
+```powershell
+npm ci
+npx supabase start
+npx supabase status
+Copy-Item .env.example .env.local
+```
+
+In `.env.local`, use the API URL and publishable key reported by `npx supabase status`. The example already contains the default local URL `http://127.0.0.1:54321`. Use the publishable key for the `NEXT_PUBLIC_` variable. Keep secret and service-role keys server-side. Then start Next.js.
+
+```powershell
+npm run dev
+```
+
+Open `http://localhost:3000`. Supabase Studio is available at `http://127.0.0.1:54323`, and PostgreSQL listens on port `54322`. The first Supabase startup downloads the Docker images. When finished, run `npx supabase stop` to stop the local stack and retain its data.
+
+## Project structure
+
+- `app/` contains the App Router and the bootstrap home page.
+- `lib/supabase/` contains browser and server clients that share environment configuration. The server client uses the Next.js cookie store and supports cookie writes from Route Handlers. Auth session refresh for pages will be added with authentication.
+- `supabase/config.jsonc` defines the local Supabase stack. Application schema and migrations will be added with the first database-backed feature.
+
+## Checks
+
+```powershell
+npm run lint
+npm run typecheck
+npm run build
+```
