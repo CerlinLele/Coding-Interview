@@ -1,0 +1,29 @@
+# PRD index — Mini LMS
+
+Use this index to track the scope, build order, and acceptance criteria for the mini LMS. The [assessment brief](requirements.md) contains the full requirements. Copy the [sub-PRD template](_template/README.md) into a numbered folder such as `01-authentication/README.md`, then link the new document from the table below.
+
+## Project overview
+
+Students can sign up, sign in, and manage their own consultations from a dashboard. Administrators can view all consultations in a read-only list. The required stack is Next.js 15 or 16 with the App Router, TypeScript, and Supabase with `supabase-js`, `supabase-ssr`, and PostgreSQL. The brief prefers APIs over Server Actions.
+
+## Sub-PRDs in suggested build order
+
+| # | PRD | Brief requirement | Depends on | Status |
+| --- | --- | --- | --- | --- |
+| 01 | [Authentication and roles](01-authentication/README.md) | Sign-up, sign-in, sign-out, role enforcement | — | Planned |
+| 02 | [Student dashboard and consultations](02-student-dashboard/README.md) | List, book, reschedule, cancel, and update completion | 01 | Planned |
+| 03 | [Admin view](03-admin-view/README.md) | Read-only list of all consultations | 01, 02 | Planned |
+| 04 | [Setup and submission README](04-setup-readme/README.md) | Setup with OS-specific commands, assumptions, implementation summary, migrations, and schema | 01–03 | Planned |
+
+## Overall acceptance criteria
+
+- [ ] **AC-01** A user can sign up, sign in, and sign out. Module 01.
+- [ ] **AC-02** A student can view and manage only their own consultations. Module 02.
+- [ ] **AC-03** A student can book a consultation with a first name, last name, reason, date, and time. Module 02.
+- [ ] **AC-04** A student can reschedule or cancel an existing consultation and mark it complete or incomplete. Module 02.
+- [ ] **AC-05** An administrator can view all consultations in a read-only list. A student cannot access the admin view or its data. Modules 01 and 03.
+- [ ] **AC-06** The submission README covers setup, assumptions and justifications, the implementation summary, database migrations, and schema. Setup commands identify their supported operating systems and provide alternatives for Windows and macOS/Linux when commands differ. Module 04.
+
+## Status tracking
+
+Use `Planned`, `In progress`, `Blocked`, or `Done` in the index. Mark an acceptance criterion complete when its sub-PRD links to a test result or records a manual verification. Update the index when the corresponding sub-PRD changes status.
