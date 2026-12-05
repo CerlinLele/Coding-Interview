@@ -34,6 +34,22 @@ npm run dev
 
 Open `http://localhost:3000`. Supabase Studio is available at `http://127.0.0.1:54323`, and PostgreSQL listens on port `54322`. The first Supabase startup downloads the Docker images. When finished, run `npx supabase stop` to stop the local stack and retain its data.
 
+## Create a local admin account
+
+Sign up at `http://localhost:3000/sign-up` first. New accounts receive the `student` role. To promote your account in the local database, open Supabase Studio at `http://127.0.0.1:54323`, choose SQL Editor, and run this query with the email address used during sign-up:
+
+```sql
+update public.profiles
+set role = 'admin'
+where id = (
+  select id
+  from auth.users
+  where email = 'you@example.com'
+);
+```
+
+Sign out and sign back in, then open `http://localhost:3000/admin`. The sign-up form does not grant admin access. Promote accounts through the local database's SQL Editor.
+
 The default local Supabase addresses reported by `npx supabase status` are:
 
 | Service | Address | Purpose |
