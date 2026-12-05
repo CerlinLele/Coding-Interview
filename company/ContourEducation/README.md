@@ -34,6 +34,12 @@ npm run dev
 
 Open `http://localhost:3000`. Supabase Studio is available at `http://127.0.0.1:54323`, and PostgreSQL listens on port `54322`. The first Supabase startup downloads the Docker images. When finished, run `npx supabase stop` to stop the local stack and retain its data.
 
+To stop the local Supabase database and related services later, run:
+
+```sh
+npx supabase stop
+```
+
 ## Project structure
 
 - `app/` contains the App Router and the bootstrap home page.
