@@ -1,6 +1,6 @@
 # 02 Student dashboard and consultations
 
-**Status** — Planned  
+**Status** — In progress
 **Requirement** — [Assessment brief](../requirements.md), Student Dashboard  
 **Depends on** — [01 Authentication and roles](../01-authentication/README.md)
 
@@ -44,13 +44,13 @@ The brief asks for a student dashboard that lists consultations and supports tho
 
 ## Acceptance criteria
 
-- [ ] **02-AC-01** Given two students who each have consultations, when student A opens `/dashboard`, then the list contains only student A's rows and the response from `GET /api/consultations` contains no row with another `student_id`. Evidence — pending. Book as two users and compare the two responses.
-- [ ] **02-AC-02** Given a signed-in student, when they submit a first name, last name, reason, a future `starts_at`, and a later `ends_at`, then a `scheduled` row exists with that student's `student_id` and both timestamps, and the dashboard shows the time range. Evidence — pending. Submit the form, then read the row in Postgres.
-- [ ] **02-AC-03** Given a signed-in student, when they omit a required field, submit a past `starts_at`, submit an `ends_at` that is not later than `starts_at`, or exceed a length limit, then the response is HTTP 400 and no row is inserted or changed. Evidence — pending. Submit one request per invalid case and confirm the row count.
-- [ ] **02-AC-04** Given a `scheduled` or `completed` consultation owned by the student, when they reschedule either time boundary and the resulting `starts_at` is in the future and `ends_at` is later than `starts_at`, then the time range and `updated_at` reflect the change and the status stays the same. An invalid interval or a cancelled row does not change. Evidence — pending. Patch the same id for a valid interval, an invalid interval, and a cancelled row.
-- [ ] **02-AC-05** Given a `scheduled` consultation owned by the student, when they cancel it, then the status becomes `cancelled` and the row remains. Cancelling it again returns HTTP 409. Evidence — pending. Cancel once, refresh the dashboard, and cancel again.
-- [ ] **02-AC-06** Given a `scheduled` consultation owned by the student, when they mark it complete and then incomplete, then the status moves from `scheduled` to `completed` and back. The same toggle on a cancelled row returns HTTP 409 and leaves `cancelled`. Evidence — pending. Toggle one active row both ways, then retry on a cancelled row.
-- [ ] **02-AC-07** Given student B's consultation id, when student A calls the patch or cancel endpoint, then the response is HTTP 404 and student B's row is unchanged. Evidence — pending. Replay student A's cookies against student B's id.
+- [x] **02-AC-01** Given two students who each have consultations, when student A opens `/dashboard`, then the list contains only student A's rows and the response from `GET /api/consultations` contains no row with another `student_id`. Evidence — verified with two temporary local accounts. Each GET response contained only its owner's row, and cross-owner mutations returned 404.
+- [ ] **02-AC-02** Given a signed-in student, when they submit a first name, last name, reason, a future `starts_at`, and a later `ends_at`, then a `scheduled` row exists with that student's `student_id` and both timestamps, and the dashboard shows the time range. Evidence — the authenticated API flow verified the saved row, owner id, status, and timestamps. Browser visual verification of the rendered local-time range remains pending because the browser-control surface was unavailable.
+- [x] **02-AC-03** Given a signed-in student, when they omit a required field, submit a past `starts_at`, submit an `ends_at` that is not later than `starts_at`, or exceed a length limit, then the response is HTTP 400 and no row is inserted or changed. Evidence — verified missing-field, past-start, reversed-range, and overlength requests returned 400. The owner's row count remained unchanged.
+- [x] **02-AC-04** Given a `scheduled` or `completed` consultation owned by the student, when they reschedule either time boundary and the resulting `starts_at` is in the future and `ends_at` is later than `starts_at`, then the time range and `updated_at` reflect the change and the status stays the same. An invalid interval or a cancelled row does not change. Evidence — verified end-only rescheduling of a scheduled row and start-only rescheduling of a completed row. The completed status remained unchanged, `updated_at` advanced, invalid past starts returned 400, and cancelled rows returned 409.
+- [x] **02-AC-05** Given a `scheduled` consultation owned by the student, when they cancel it, then the status becomes `cancelled` and the row remains. Cancelling it again returns HTTP 409. Evidence — verified cancellation returned 200, the row remained in GET results as cancelled, and a repeat returned 409.
+- [x] **02-AC-06** Given a `scheduled` consultation owned by the student, when they mark it complete and then incomplete, then the status moves from `scheduled` to `completed` and back. The same toggle on a cancelled row returns HTTP 409 and leaves `cancelled`. Evidence — verified `scheduled` → `completed` → `scheduled`; a cancelled-row toggle returned 409.
+- [x] **02-AC-07** Given student B's consultation id, when student A calls the patch or cancel endpoint, then the response is HTTP 404 and student B's row is unchanged. Evidence — verified both cross-owner PATCH and cancel returned 404, and student A's row remained scheduled.
 
 ## Open questions and decisions
 
@@ -64,6 +64,8 @@ The brief asks for a student dashboard that lists consultations and supports tho
 
 ## To-do
 
-- [ ] **1.** Add the `consultations` migration, checks, grants, and RLS policies for own-row select, insert, and update.
-- [ ] **2.** Add `/dashboard` and the consultation Route Handlers, including validation and the status rules above.
-- [ ] **3.** Verify 02-AC-01 through 02-AC-07 and record the evidence here and in the PRD index.
+- [x] **1.** Add the `consultations` migration, checks, grants, and RLS policies for own-row select, insert, and update.
+- [x] **2.** Add `/dashboard` and the consultation Route Handlers, including validation and the status rules above.
+- [ ] **3.** Complete the browser-level visual check of the hydrated dashboard's local-time display.
+
+The local migration and authenticated API flow passed. The remaining verification is a visual check of the hydrated dashboard's local-time display.

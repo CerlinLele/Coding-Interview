@@ -17,7 +17,7 @@ export function SignOutButton() {
 
   return (
     <button
-      className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+      className="button-secondary"
       type="button"
       onClick={signOut}
       disabled={isSubmitting}

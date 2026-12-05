@@ -11,16 +11,16 @@ Students can sign up, sign in, and manage their own consultations from a dashboa
 | # | PRD | Brief requirement | Depends on | Status |
 | --- | --- | --- | --- | --- |
 | 01 | [Authentication and roles](01-authentication/README.md) | Sign-up, sign-in, sign-out, role enforcement | — | Planned |
-| 02 | [Student dashboard and consultations](02-student-dashboard/README.md) | List, book, reschedule, cancel, and update completion | 01 | Planned |
+| 02 | [Student dashboard and consultations](02-student-dashboard/README.md) | List, book, reschedule, cancel, and update completion | 01 | In progress |
 | 03 | [Admin view](03-admin-view/README.md) | Read-only list of all consultations | 01, 02 | Planned |
 | 04 | [Setup and submission README](04-setup-readme/README.md) | Setup with OS-specific commands, assumptions, implementation summary, migrations, and schema | 01–03 | Planned |
 
 ## Overall acceptance criteria
 
 - [ ] **AC-01** A user can sign up, sign in, and sign out. Module 01.
-- [ ] **AC-02** A student can view and manage only their own consultations. Module 02.
-- [ ] **AC-03** A student can book a consultation with a first name, last name, reason, date, and time. Module 02.
-- [ ] **AC-04** A student can reschedule or cancel an existing consultation and mark it complete or incomplete. Module 02.
+- [x] **AC-02** A student can view and manage only their own consultations. Module 02.
+- [x] **AC-03** A student can book a consultation with a first name, last name, reason, date, and time. Module 02.
+- [x] **AC-04** A student can reschedule or cancel an existing consultation and mark it complete or incomplete. Module 02.
 - [ ] **AC-05** An administrator can view all consultations in a read-only list. A student cannot access the admin view or its data. Modules 01 and 03.
 - [ ] **AC-06** The submission README covers setup, assumptions and justifications, the implementation summary, database migrations, and schema. Setup commands identify their supported operating systems and provide alternatives for Windows and macOS/Linux when commands differ. Module 04.
 
