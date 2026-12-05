@@ -22,3 +22,7 @@ Implemented PRD 01 authentication and roles.
 - `npx supabase db lint` reported no schema errors.
 - A local PostgreSQL check confirmed the auth trigger creates a student profile, own-row reads work for `authenticated`, and authenticated insert, update, and delete attempts are denied.
 - Full browser and HTTP auth-flow verification remains pending because the local Supabase Auth and API containers did not remain running after the database started.
+
+## 2026-12-06
+
+Updated [PRD 01](../PRD/01-authentication/README.md) to `In progress`. The migration and application flows are implemented, and the database and build checks above pass. Acceptance criteria 01-AC-01 through 01-AC-06 still need end-to-end HTTP and browser evidence, so the verification to-do remains open.

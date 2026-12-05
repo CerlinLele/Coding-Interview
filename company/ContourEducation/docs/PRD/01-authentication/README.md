@@ -1,6 +1,6 @@
 # 01 Authentication and roles
 
-**Status** — Planned  
+**Status** — In progress
 **Requirement** — [Assessment brief](../requirements.md), Authentication and Admin View  
 **Depends on** — None
 
@@ -60,6 +60,6 @@ The brief requires login, logout, and sign-up, and it asks for a visible role mo
 
 ## To-do
 
-- [ ] **1.** Add the `profiles` migration, the role check, the insert trigger, and the select-own RLS policy.
-- [ ] **2.** Add the sign-up, sign-in, and sign-out pages and Route Handlers, plus `proxy.ts` session refresh and the redirects above.
+- [x] **1.** Add the `profiles` migration, the role check, the insert trigger, and the select-own RLS policy.
+- [x] **2.** Add the sign-up, sign-in, and sign-out pages and Route Handlers, plus `proxy.ts` session refresh and the redirects above.
 - [ ] **3.** Verify 01-AC-01 through 01-AC-06 and record the evidence here and in the PRD index.
