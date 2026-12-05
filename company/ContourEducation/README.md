@@ -34,6 +34,22 @@ npm run dev
 
 Open `http://localhost:3000`. Supabase Studio is available at `http://127.0.0.1:54323`, and PostgreSQL listens on port `54322`. The first Supabase startup downloads the Docker images. When finished, run `npx supabase stop` to stop the local stack and retain its data.
 
+The default local Supabase addresses reported by `npx supabase status` are:
+
+| Service | Address | Purpose |
+| --- | --- | --- |
+| Studio | `http://127.0.0.1:54323` | Manage tables, data, users, and SQL queries in a browser. |
+| Mailpit | `http://127.0.0.1:54324` | View captured test emails, such as signup and password reset messages. |
+| MCP | `http://127.0.0.1:54321/mcp` | Connect MCP-compatible tools to the local Supabase project. |
+| Project URL | `http://127.0.0.1:54321` | Base URL used to configure the Supabase client. |
+| REST API | `http://127.0.0.1:54321/rest/v1` | Access database resources over HTTP. |
+| GraphQL API | `http://127.0.0.1:54321/graphql/v1` | Query database resources with GraphQL. |
+| PostgreSQL | `postgresql://postgres:postgres@127.0.0.1:54322/postgres` | Connect directly with a PostgreSQL client or backend application. |
+
+Use the publishable key in client applications with appropriate database permissions and row-level security (RLS) policies. Secret and service-role keys bypass RLS and must remain in trusted server-side environments.
+
+Local services may bind to `0.0.0.0` and be accessible to other devices on the network. The local default credentials and keys are for development only.
+
 To stop the local Supabase database and related services later, run:
 
 ```sh
