@@ -110,7 +110,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             type="submit"
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Please wait…" : isSignUp ? "Create account" : "Sign in"}
+            {isSubmitting ? "Please wait..." : isSignUp ? "Create account" : "Sign in"}
           </button>
         </form>
 
