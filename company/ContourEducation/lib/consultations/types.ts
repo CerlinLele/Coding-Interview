@@ -13,6 +13,13 @@ export type Consultation = {
   updated_at: string;
 };
 
+export type AdminConsultation = Pick<
+  Consultation,
+  "id" | "first_name" | "last_name" | "reason" | "starts_at" | "ends_at" | "status"
+> & {
+  student_email: string | null;
+};
+
 export type ConsultationField =
   | "first_name"
   | "last_name"

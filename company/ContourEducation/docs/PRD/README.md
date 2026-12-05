@@ -12,7 +12,7 @@ Students can sign up, sign in, and manage their own consultations from a dashboa
 | --- | --- | --- | --- | --- |
 | 01 | [Authentication and roles](01-authentication/README.md) | Sign-up, sign-in, sign-out, role enforcement | — | Planned |
 | 02 | [Student dashboard and consultations](02-student-dashboard/README.md) | List, book, reschedule, cancel, and update completion | 01 | In progress |
-| 03 | [Admin view](03-admin-view/README.md) | Read-only list of all consultations | 01, 02 | Planned |
+| 03 | [Admin view](03-admin-view/README.md) | Read-only list of all consultations | 01, 02 | In progress |
 | 04 | [Setup and submission README](04-setup-readme/README.md) | Setup with OS-specific commands, assumptions, implementation summary, migrations, and schema | 01–03 | Planned |
 
 ## Overall acceptance criteria

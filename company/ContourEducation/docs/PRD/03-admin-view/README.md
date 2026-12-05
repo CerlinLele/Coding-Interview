@@ -1,6 +1,6 @@
 # 03 Admin view
 
-**Status** — Planned  
+**Status** - In progress
 **Requirement** — [Assessment brief](../requirements.md), Admin View  
 **Depends on** — [01 Authentication and roles](../01-authentication/README.md), [02 Student dashboard and consultations](../02-student-dashboard/README.md)
 
@@ -33,10 +33,10 @@ The brief asks for an Admin role that can see all consultations, and it says rea
 
 ## Acceptance criteria
 
-- [ ] **03-AC-01** Given an admin and consultations owned by at least two students, when the admin opens `/admin`, then every stored consultation is listed with student email, both names, reason, date and time, and status. Evidence — pending. Seed two students, book as each, promote a third user to `admin`, and compare the page with `select count(*) from consultations`.
-- [ ] **03-AC-02** Given a signed-in admin, when they send `POST`, `PATCH`, or `DELETE` to `/api/admin/consultations`, then the response is HTTP 405 and no consultation row changes. Evidence — pending. Send each method and confirm `updated_at` is unchanged.
-- [ ] **03-AC-03** Given a signed-in student, when they open `/admin` or call `GET /api/admin/consultations`, then the response is HTTP 403 and the body contains no consultation fields. A direct Supabase select as that student still returns only their own rows. Evidence — pending. Repeat both requests as a student, then select through the student session.
-- [ ] **03-AC-04** Given no session, when a visitor calls `GET /api/admin/consultations`, then the response is HTTP 401. When they open `/admin`, they are redirected to `/sign-in`. Evidence — pending. Repeat both requests with an empty cookie jar.
+- [ ] **03-AC-01** Given an admin and consultations owned by at least two students, when the admin opens /admin, then every stored consultation is listed with student email, both names, reason, date and time, and status. Evidence shows the API returned all five stored consultations, including three temporary rows from two students, in descending start-time order, and the page returned HTTP 200. A browser check of the hydrated table is still pending.
+- [x] **03-AC-02** Given a signed-in admin, when they send POST, PATCH, or DELETE to /api/admin/consultations, then each response is HTTP 405 and no consultation row changes. Evidence from local tests shows all three methods returned HTTP 405. Before and after database fingerprints of consultation ids and updated_at values were identical.
+- [x] **03-AC-03** Given a signed-in student, when they open /admin or call GET /api/admin/consultations, then both requests return HTTP 403 without consultation fields. A direct Supabase select as that student still returns only their own rows. Evidence from local tests shows the page and API returned HTTP 403, the API body contained no consultation data, a direct PostgREST select returned only two rows owned by that account, and direct access to the admin view returned zero rows.
+- [x] **03-AC-04** Given no session, when a visitor calls GET /api/admin/consultations, then the response is HTTP 401. When they open /admin, they are redirected to /sign-in. Evidence from local tests shows the API returned HTTP 401 and the page redirected with HTTP 307 to /sign-in.
 
 ## Open questions and decisions
 
@@ -49,6 +49,6 @@ The brief asks for an Admin role that can see all consultations, and it says rea
 
 ## To-do
 
-- [ ] **1.** Add the admin select policy and the `consultation_admin_rows` view in a migration that runs after the consultations table.
-- [ ] **2.** Add `/admin` and `GET /api/admin/consultations`, and reject other methods with HTTP 405.
-- [ ] **3.** Verify 03-AC-01 through 03-AC-04 and record the evidence here and in the PRD index.
+- [x] **1.** Add the admin select policy and the consultation_admin_rows view in a migration that runs after the consultations table.
+- [x] **2.** Add /admin and GET /api/admin/consultations, and rely on Next.js to return HTTP 405 for unsupported methods.
+- [ ] **3.** Complete browser verification of the hydrated admin list. AC-02 through AC-04 are verified. Record the remaining evidence here and in the PRD index.
