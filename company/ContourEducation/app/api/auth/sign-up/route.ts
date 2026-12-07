@@ -9,15 +9,28 @@ export async function POST(request: Request) {
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email: parsed.credentials.email,
     password: parsed.credentials.password,
+    options: {
+      emailRedirectTo: new URL("/auth/confirm", request.url).href,
+    },
   });
 
   if (error) {
     return NextResponse.json(
       { error: { field: "form", message: error.message } },
       { status: 400 },
+    );
+  }
+
+  if (!data.session) {
+    return NextResponse.json(
+      {
+        confirmationRequired: true,
+        message: "Check your email to confirm your account, then sign in.",
+      },
+      { status: 201 },
     );
   }
 

@@ -17,6 +17,7 @@ type ApiError = {
 export function AuthForm({ mode, notice }: AuthFormProps) {
   const router = useRouter();
   const [error, setError] = useState<ApiError | null>(null);
+  const [formNotice, setFormNotice] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const isSignUp = mode === "sign-up";
@@ -36,6 +37,7 @@ export function AuthForm({ mode, notice }: AuthFormProps) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+    setFormNotice("");
     setIsSubmitting(true);
 
     let submissionSucceeded = false;
@@ -52,14 +54,25 @@ export function AuthForm({ mode, notice }: AuthFormProps) {
       });
       const result = (await response.json()) as {
         redirectTo?: string;
+        confirmationRequired?: boolean;
+        message?: string;
         error?: ApiError;
       } | null;
 
-      if (!response.ok || !result?.redirectTo) {
+      if (!response.ok || (!result?.redirectTo && !result?.confirmationRequired)) {
         setError(result?.error ?? { field: "form", message: "Something went wrong." });
         return;
       }
 
+      if (result.confirmationRequired) {
+        setFormNotice(result.message ?? "Check your email to confirm your account.");
+        return;
+      }
+
+      if (!result.redirectTo) {
+        setError({ field: "form", message: "Something went wrong." });
+        return;
+      }
       router.replace(result.redirectTo);
       router.refresh();
       submissionSucceeded = true;
@@ -92,6 +105,11 @@ export function AuthForm({ mode, notice }: AuthFormProps) {
         {notice && (
           <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" role="alert">
             {notice}
+          </p>
+        )}
+        {formNotice && (
+          <p className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800" role="status">
+            {formNotice}
           </p>
         )}
 

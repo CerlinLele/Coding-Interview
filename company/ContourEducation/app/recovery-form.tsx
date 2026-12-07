@@ -40,7 +40,7 @@ export function RecoveryForm({ mode }: RecoveryFormProps) {
     setIsSubmitting(true);
     const formData = new FormData(event.currentTarget);
     try {
-      const response = await fetch(\`/api/auth/\${mode}\`, {
+      const response = await fetch(`/api/auth/${mode}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(

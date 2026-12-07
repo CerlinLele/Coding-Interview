@@ -12,13 +12,26 @@ export async function GET(request: Request) {
     });
   const invalidLink = () => redirect("/sign-in?error=invalid-auth-link");
   const code = searchParams.get("code");
-  if (!code || searchParams.has("error") || searchParams.has("error_code")) {
+  const tokenHash = searchParams.get("token_hash");
+  const type = searchParams.get("type");
+  if ((!code && !tokenHash) || searchParams.has("error") || searchParams.has("error_code")) {
     return invalidLink();
   }
 
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-  if (error || !data.session) {
+  const response = code
+    ? await supabase.auth.exchangeCodeForSession(code)
+    : tokenHash
+      ? await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: type === "recovery" ? "recovery" : "signup",
+        })
+      : null;
+  if (!response) {
+    return invalidLink();
+  }
+  const { data, error } = response;
+  if (error || !data.session || !data.user) {
     return invalidLink();
   }
 
