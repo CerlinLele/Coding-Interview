@@ -3,10 +3,41 @@ export type AuthCredentials = {
   password: string;
 };
 
-type AuthError = {
+export type AuthError = {
   field: "email" | "password" | "form";
   message: string;
 };
+
+export async function readAuthBody(request: Request): Promise<Record<string, unknown>> {
+  if (!request.body) {
+    return {};
+  }
+
+  const contentType = request.headers.get("content-type") ?? "";
+  if (contentType.includes("application/json")) {
+    const parsed: unknown = JSON.parse(await request.text() || "null");
+    return parsed && typeof parsed === "object"
+      ? (parsed as Record<string, unknown>)
+      : {};
+  }
+
+  return Object.fromEntries(await request.formData());
+}
+
+export function readEmail(value: unknown) {
+  const email = typeof value === "string" ? value.trim() : "";
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+}
+
+export function readPassword(value: unknown) {
+  return typeof value === "string" && value.length >= 8 ? value : null;
+}
+
+export const invalidEmail = { field: "email", message: "Enter a valid email address." } as const;
+export const invalidPassword = {
+  field: "password",
+  message: "Password must be at least 8 characters.",
+} as const;
 
 export async function readCredentials(request: Request): Promise<
   | { credentials: AuthCredentials; error?: never }
@@ -15,36 +46,21 @@ export async function readCredentials(request: Request): Promise<
   let body: Record<string, unknown>;
 
   try {
-    const contentType = request.headers.get("content-type") ?? "";
-    if (contentType.includes("application/json")) {
-      const parsed = await request.json();
-      body = parsed && typeof parsed === "object" ? parsed : {};
-    } else {
-      const formData = await request.formData();
-      body = Object.fromEntries(formData.entries());
-    }
+    body = await readAuthBody(request);
   } catch {
     return {
       error: { field: "form", message: "Enter your email and password." },
     };
   }
 
-  const email = typeof body.email === "string" ? body.email.trim() : "";
-  const password = typeof body.password === "string" ? body.password : "";
-
-  if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
-    return {
-      error: { field: "email", message: "Enter a valid email address." },
-    };
+  const email = readEmail(body.email);
+  if (!email) {
+    return { error: invalidEmail };
   }
 
-  if (password.length < 8) {
-    return {
-      error: {
-        field: "password",
-        message: "Password must be at least 8 characters.",
-      },
-    };
+  const password = readPassword(body.password);
+  if (!password) {
+    return { error: invalidPassword };
   }
 
   return { credentials: { email, password } };

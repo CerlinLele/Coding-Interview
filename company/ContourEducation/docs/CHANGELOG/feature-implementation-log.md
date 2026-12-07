@@ -22,3 +22,12 @@ Updated the root submission guide for [PRD 04](../PRD/04-setup-readme/README.md)
 - A clean-state setup and the full reviewer walkthrough remain unverified for 04-AC-01 and 04-AC-04. The module remains `In progress`.
 
 Added [PRD 06](../PRD/06-auth-form-feedback/README.md) for the sign-in and sign-up form. It covers a password visibility toggle, a visible 8-character password hint on sign-up, field errors linked to their inputs with `aria-invalid` and `aria-describedby`, and restoring the submit button after a failed request, including a network failure. The form sets `noValidate`, so the browser tooltip no longer blocks submit and the handler's field error is what the visitor sees. Status is `Planned`. Nothing is implemented yet.
+
+## 2026-12-07
+
+Completed the shared sign-in and sign-up form feedback changes. [PRD 06](../PRD/06-auth-form-feedback/README.md)
+
+- Added a keyboard-accessible password visibility control on both pages and an 8-character hint on sign-up.
+- Enabled server validation feedback by setting `noValidate`. Field errors are announced as alerts and linked to their inputs with `aria-invalid` and `aria-describedby`.
+- Restored the submit button and preserved input after HTTP errors, rejected requests, and non-JSON responses. Successful submissions keep the button disabled through redirect.
+- Verified all five acceptance criteria in Playwright using real HTTP 400 validation responses, a mocked successful retry, and simulated failures. `npm run lint`, `npm run typecheck`, and `npm run build` passed.

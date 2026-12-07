@@ -1,6 +1,6 @@
 # 06 Auth form feedback
 
-**Status** — Planned
+**Status** — Done
 **Requirement** — [Assessment brief](../requirements.md), Authentication
 **Depends on** — [01 Authentication and roles](../01-authentication/README.md)
 
@@ -35,11 +35,11 @@ A visitor filling in `/sign-up` or `/sign-in` can reveal the password while typi
 
 ## Acceptance criteria
 
-- [ ] **06-AC-01** Given `/sign-up` or `/sign-in` with a typed password, when the visitor activates the visibility control, then the field shows the typed characters and the control reads "Hide password". Activating it again masks the field and the control reads "Show password". Evidence — pending. Load each page, type a password, and toggle twice.
-- [ ] **06-AC-02** Given a signed-out visitor on `/sign-up` who has not submitted, when the page renders, then the text "at least 8 characters" is visible with the password field. The same visitor on `/sign-in` does not see it. Evidence — pending. Open both pages before submitting.
-- [ ] **06-AC-03** Given a sign-up submission whose password is shorter than 8 characters, when the handler responds HTTP 400, then the message "Password must be at least 8 characters." is shown, the password input has `aria-invalid="true"`, and its `aria-describedby` lists `password-hint` and then `password-error`. The email input has neither. Evidence — pending. Submit a short password and inspect the two inputs.
-- [ ] **06-AC-04** Given a submission that fails with a malformed email, when the error renders, then the email input references `email-error` and the password input does not. Given the visitor then edits and submits a valid value, when the request succeeds, then both error associations are gone. Evidence — pending. Submit an invalid email, correct it, and submit again.
-- [ ] **06-AC-05** Given the form mid-submit, when `fetch` rejects or the response body is not JSON, then the button is enabled again, the typed values remain, and the form shows "Something went wrong. Check your connection and try again." Evidence — pending. Block the request in the browser and submit once.
+- [x] **06-AC-01** Given `/sign-up` or `/sign-in` with a typed password, when the visitor activates the visibility control, then the field shows the typed characters and the control reads "Hide password". Activating it again masks the field and the control reads "Show password". Evidence — Playwright verified both input types and button names on both pages. The typed value and keyboard focus stayed in place, and neither toggle sent a request.
+- [x] **06-AC-02** Given a signed-out visitor on `/sign-up` who has not submitted, when the page renders, then the text "at least 8 characters" is visible with the password field. The same visitor on `/sign-in` does not see it. Evidence — Playwright verified that the sign-up hint was visible on initial render and stayed visible during submit, after rejection, and until redirect after success. The sign-in page had no hint.
+- [x] **06-AC-03** Given a sign-up submission whose password is shorter than 8 characters, when the handler responds HTTP 400, then the message "Password must be at least 8 characters." is shown, the password input has `aria-invalid="true"`, and its `aria-describedby` lists `password-hint` and then `password-error`. The email input has neither. Evidence — The local sign-up handler returned HTTP 400 for a five-character password. Playwright verified the linked password alert, the ID order, and the absence of error attributes on the email input.
+- [x] **06-AC-04** Given a submission that fails with a malformed email, when the error renders, then the email input references `email-error` and the password input does not. Given the visitor then edits and submits a valid value, when the request succeeds, then both error associations are gone. Evidence — The local sign-up handler returned HTTP 400 for a malformed email, and Playwright verified the email alert and its input association. On a corrected submission, a mocked HTTP 201 response exercised the success path. Both error associations cleared, the sign-up hint stayed linked, and the button stayed disabled through redirect.
+- [x] **06-AC-05** Given the form mid-submit, when `fetch` rejects or the response body is not JSON, then the button is enabled again, the typed values remain, and the form shows "Something went wrong. Check your connection and try again." Evidence — Playwright aborted a pending request and returned an HTML HTTP 502 response on each page. Both showed the connection alert, retained the typed values, and allowed retry. A JSON HTTP 401 also restored the submit button and preserved the form-level error.
 
 ## Open questions and decisions
 
@@ -53,7 +53,7 @@ A visitor filling in `/sign-up` or `/sign-in` can reveal the password while typi
 
 ## To-do
 
-- [ ] **1.** Add the visibility toggle, the sign-up password hint, and `noValidate` to `app/auth-form.tsx`.
-- [ ] **2.** Add the error ids, `aria-invalid`, `aria-describedby`, and `role="alert"` on field errors.
-- [ ] **3.** Re-enable the button on every failure path, including a thrown `fetch`, and map that failure or an unparseable body to the connection message. Keep the button disabled after a successful response.
-- [ ] **4.** Verify 06-AC-01 through 06-AC-05 and record the evidence here and in the PRD index.
+- [x] **1.** Add the visibility toggle, the sign-up password hint, and `noValidate` to `app/auth-form.tsx`.
+- [x] **2.** Add the error ids, `aria-invalid`, `aria-describedby`, and `role="alert"` on field errors.
+- [x] **3.** Re-enable the button on every failure path, including a thrown `fetch`, and map that failure or an unparseable body to the connection message. Keep the button disabled after a successful response.
+- [x] **4.** Verify 06-AC-01 through 06-AC-05 and record the evidence here and in the PRD index.

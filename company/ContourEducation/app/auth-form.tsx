@@ -6,6 +6,7 @@ import { FormEvent, useState } from "react";
 
 type AuthFormProps = {
   mode: "sign-in" | "sign-up";
+  notice?: string;
 };
 
 type ApiError = {
@@ -13,39 +14,65 @@ type ApiError = {
   message: string;
 };
 
-export function AuthForm({ mode }: AuthFormProps) {
+export function AuthForm({ mode, notice }: AuthFormProps) {
   const router = useRouter();
   const [error, setError] = useState<ApiError | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const isSignUp = mode === "sign-up";
+  const hasEmailError = error?.field === "email";
+  const hasPasswordError = error?.field === "password";
+  const passwordDescriptionIds: string[] = [];
+
+  if (isSignUp) {
+    passwordDescriptionIds.push("password-hint");
+  }
+  if (hasPasswordError) {
+    passwordDescriptionIds.push("password-error");
+  }
+
+  const passwordDescription = passwordDescriptionIds.join(" ") || undefined;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
     setIsSubmitting(true);
 
-    const formData = new FormData(event.currentTarget);
-    const response = await fetch(`/api/auth/${mode}`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        email: formData.get("email"),
-        password: formData.get("password"),
-      }),
-    });
-    const result = (await response.json()) as {
-      redirectTo?: string;
-      error?: ApiError;
-    };
+    let submissionSucceeded = false;
 
-    if (!response.ok || !result.redirectTo) {
-      setError(result.error ?? { field: "form", message: "Something went wrong." });
-      setIsSubmitting(false);
-      return;
+    try {
+      const formData = new FormData(event.currentTarget);
+      const response = await fetch(`/api/auth/${mode}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          email: formData.get("email"),
+          password: formData.get("password"),
+        }),
+      });
+      const result = (await response.json()) as {
+        redirectTo?: string;
+        error?: ApiError;
+      } | null;
+
+      if (!response.ok || !result?.redirectTo) {
+        setError(result?.error ?? { field: "form", message: "Something went wrong." });
+        return;
+      }
+
+      router.replace(result.redirectTo);
+      router.refresh();
+      submissionSucceeded = true;
+    } catch {
+      setError({
+        field: "form",
+        message: "Something went wrong. Check your connection and try again.",
+      });
+    } finally {
+      if (!submissionSucceeded) {
+        setIsSubmitting(false);
+      }
     }
-
-    router.replace(result.redirectTo);
-    router.refresh();
   }
 
   return (
@@ -62,8 +89,13 @@ export function AuthForm({ mode }: AuthFormProps) {
             ? "Sign up as a student to manage your consultations."
             : "Sign in to continue to your workspace."}
         </p>
+        {notice && (
+          <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" role="alert">
+            {notice}
+          </p>
+        )}
 
-        <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+        <form className="mt-8 space-y-5" noValidate onSubmit={handleSubmit}>
           <div>
             <label className="block text-sm font-medium text-slate-800" htmlFor="email">
               Email
@@ -75,9 +107,13 @@ export function AuthForm({ mode }: AuthFormProps) {
               type="email"
               autoComplete="email"
               required
+              aria-invalid={hasEmailError ? "true" : undefined}
+              aria-describedby={hasEmailError ? "email-error" : undefined}
             />
-            {error?.field === "email" && (
-              <p className="mt-1 text-sm text-red-700">{error.message}</p>
+            {hasEmailError && (
+              <p className="mt-1 text-sm text-red-700" id="email-error" role="alert">
+                {error.message}
+              </p>
             )}
           </div>
 
@@ -85,17 +121,35 @@ export function AuthForm({ mode }: AuthFormProps) {
             <label className="block text-sm font-medium text-slate-800" htmlFor="password">
               Password
             </label>
-            <input
-              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-950 outline-none ring-blue-500 focus:ring-2"
-              id="password"
-              name="password"
-              type="password"
-              autoComplete={isSignUp ? "new-password" : "current-password"}
-              minLength={8}
-              required
-            />
-            {error?.field === "password" && (
-              <p className="mt-1 text-sm text-red-700">{error.message}</p>
+            <div className="mt-2 flex gap-2">
+              <input
+                className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2.5 text-slate-950 outline-none ring-blue-500 focus:ring-2"
+                id="password"
+                name="password"
+                type={isPasswordVisible ? "text" : "password"}
+                autoComplete={isSignUp ? "new-password" : "current-password"}
+                minLength={8}
+                required
+                aria-invalid={hasPasswordError ? "true" : undefined}
+                aria-describedby={passwordDescription}
+              />
+              <button
+                className="rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                type="button"
+                onClick={() => setIsPasswordVisible((visible) => !visible)}
+              >
+                {isPasswordVisible ? "Hide password" : "Show password"}
+              </button>
+            </div>
+            {isSignUp && (
+              <p className="mt-1 text-sm text-slate-600" id="password-hint">
+                Use at least 8 characters.
+              </p>
+            )}
+            {hasPasswordError && (
+              <p className="mt-1 text-sm text-red-700" id="password-error" role="alert">
+                {error.message}
+              </p>
             )}
           </div>
 
@@ -123,6 +177,21 @@ export function AuthForm({ mode }: AuthFormProps) {
             {isSignUp ? "Sign in" : "Sign up"}
           </Link>
         </p>
+        {!isSignUp && (
+          <p className="mt-3 text-center text-sm text-slate-600">
+            <Link className="font-medium text-slate-950 underline underline-offset-4" href="/forgot-password">
+              Forgot your password?
+            </Link>
+          </p>
+        )}
+        {isSignUp && (
+          <p className="mt-3 text-center text-sm text-slate-600">
+            Need another confirmation email?{" "}
+            <Link className="font-medium text-slate-950 underline underline-offset-4" href="/resend-confirmation">
+              Resend it
+            </Link>
+          </p>
+        )}
       </section>
     </main>
   );

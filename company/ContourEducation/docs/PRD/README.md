@@ -15,7 +15,9 @@ Students can sign up, sign in, and manage their own consultations from a dashboa
 | 03 | [Admin view](03-admin-view/README.md) | Read-only list of all consultations | 01, 02 | In progress |
 | 04 | [Setup and submission README](04-setup-readme/README.md) | Setup with OS-specific commands, assumptions, implementation summary, migrations, and schema | 01–03 | In progress |
 | 05 | [Account recovery](05-account-recovery/README.md) | Password reset, and sending and resending the confirmation email | 01 | Planned |
-| 06 | [Auth form feedback](06-auth-form-feedback/README.md) | Password visibility, password hint, field-linked errors, and submit recovery | 01 | Planned |
+| 06 | [Auth form feedback](06-auth-form-feedback/README.md) | Password visibility, password hint, field-linked errors, and submit recovery | 01 | Done |
+
+Playwright verified 06-AC-01 through 06-AC-05 using both auth pages, real HTTP 400 validation responses, a mocked successful retry, and simulated request failures. [PRD 06 acceptance evidence](06-auth-form-feedback/README.md#acceptance-criteria)
 
 ## Overall acceptance criteria
 
