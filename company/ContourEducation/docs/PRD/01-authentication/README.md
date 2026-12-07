@@ -36,7 +36,9 @@ The brief requires login, logout, and sign-up, and it asks for a visible role mo
 
 - Consultation booking, rescheduling, cancellation, and completion. [02 Student dashboard and consultations](../02-student-dashboard/README.md) owns those.
 - The admin consultation list. [03 Admin view](../03-admin-view/README.md) owns that page and its read API.
-- Password reset, email change, OAuth, multi-factor authentication, and inviting or demoting admins in the UI.
+- Password reset and confirmation emails. [05 Account recovery](../05-account-recovery/README.md) owns the forgot-password flow, the reset flow, and sending and resending the confirmation email.
+- Email change, OAuth, multi-factor authentication, and inviting or demoting admins in the UI.
+- Password visibility, the sign-up password hint, linking a field error to its input, and restoring the form after a failed submit. [06 Auth form feedback](../06-auth-form-feedback/README.md) owns those.
 - Styling beyond a usable form. A component library can be chosen during implementation.
 
 ## Acceptance criteria

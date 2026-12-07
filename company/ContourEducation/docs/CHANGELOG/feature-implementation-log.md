@@ -20,3 +20,5 @@ Updated the root submission guide for [PRD 04](../PRD/04-setup-readme/README.md)
 
 - Verified the documented environment variables and OS-specific commands, migration and schema details, and implementation references. Evidence is recorded for 04-AC-02, 04-AC-03, and 04-AC-05.
 - A clean-state setup and the full reviewer walkthrough remain unverified for 04-AC-01 and 04-AC-04. The module remains `In progress`.
+
+Added [PRD 06](../PRD/06-auth-form-feedback/README.md) for the sign-in and sign-up form. It covers a password visibility toggle, a visible 8-character password hint on sign-up, field errors linked to their inputs with `aria-invalid` and `aria-describedby`, and restoring the submit button after a failed request, including a network failure. The form sets `noValidate`, so the browser tooltip no longer blocks submit and the handler's field error is what the visitor sees. Status is `Planned`. Nothing is implemented yet.
