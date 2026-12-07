@@ -60,6 +60,12 @@ Open `http://localhost:3000`. Local Supabase services use these addresses.
 | PostgreSQL | Port `54322` | Local database connection. |
 | Mailpit | `http://127.0.0.1:54324` | Inspect captured local email. |
 
+### Supabase Auth email settings
+
+The local Auth URL settings are in `supabase/config.jsonc`. The current `site_url` is `http://127.0.0.1:3000`, and `additional_redirect_urls` contains `https://127.0.0.1:3000`. Supabase checks authentication return URLs against this configuration. If the app uses another origin, such as `http://localhost:3000`, or a confirmation callback path, add the exact URL to the local redirect allow-list. Hosted Supabase projects have separate Site URL and Redirect URLs settings under Authentication in the Dashboard.
+
+Local email confirmation is currently disabled with `auth.email.enable_confirmations: false`, so sign-up can create a session immediately. To enable it for local testing, set the value to `true` and restart the local Supabase stack. Local confirmation emails are captured by the email testing service at `http://127.0.0.1:54324` rather than sent to a real inbox. The app currently assumes immediate sign-in after sign-up, so a confirmation-pending screen and email callback handler are needed before enabling this setting for the app flow.
+
 The first Supabase startup may download Docker images. Stop the local services with `npx supabase stop`.
 
 ## Reviewer walkthrough
